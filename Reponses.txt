@@ -21,3 +21,15 @@ Partie 2 : Envoyer un coeur – une relation entre entités
 
 12. Pourquoi l'envoi ne doit-il jamais passer par un simple lien GET ?
 - un lien GET n'est pas forcément voulu comme un lien sur une image et peut comporter des risques pour l'utilisateur.
+
+Partie 3 : Mes cœurs et mes matchs
+
+3. Que représentent c et r ? Pourquoi la condition de jointure inverse-t-elle émetteur et destinataire ?
+- c représente le coeur envoyé par l'utilisateur et r est un des autres coeur présent dans la table Coeur qui correspond à l'inverse de c.
+- On inverse c et r pour émetteur et destinataire pour verifier si c'est un match entre les deux utilisateurs.
+
+4. Dans coeur.destinataire.pseudo, Twig appelle getDestinataire() puis getPseudo(). Le profil destinataire est chargé par Doctrine au moment où on en a besoin. Dans la barre de débogage Symfony, combien de requêtes la page exécute-t-elle ?
+- il exécute 6 requêtes en 3.01ms lors du chargement de la page coeur_mes_coeurs.
+
+8. Le bouton n'apparaît que sur ses propres cœurs : pourquoi faut-il quand même vérifier l'émetteur côté serveur 
+- Il faut vérifier l'émetteur pour empécher l'utilisateur d'enlever le coeur envoyé par quelqu'un d'autre en verifiant si l'émetteur correspond à l'id de la session car on peut toujours soumettre le formulaire avec des valeurs modifiés.

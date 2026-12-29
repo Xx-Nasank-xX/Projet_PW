@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Coeur;
+use App\Entity\Profil;
 use App\Repository\CoeurRepository;
 use App\Repository\ProfilRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -72,4 +73,54 @@ final class CoeurController extends AbstractController
             return $this->redirectToRoute('profil_show' , ['id' => $cible->getId()]);
         }
     }
+
+    #[Route('/mes-coeurs', name: 'coeur_mes_coeurs', methods: ['GET'])]
+    public function mesCoeurs(Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
+    {
+        $profil = $this->profilCourant($request,$repo);
+
+        if(!$profil){
+            $this->addFlash('echec', ' Choisissez d abord un profil.');
+            return $this->redirectToRoute('demo_connexion');
+        }
+
+        $envoyes = $coeurRepo->findBy(['emetteur' => $profil], ['dateEnvoi' => 'DESC']);
+        $recus = $coeurRepo->findBy(['destinataire' => $profil], ['dateEnvoi' => 'DESC']);
+        $matchs = $coeurRepo->findMatchs($profil);
+
+        return $this->render('coeur/mes_coeurs.html.twig', [
+            'envoyes' => $envoyes,
+            'recus' => $recus,
+            'matchs' => $matchs,
+        ]);
+    }
+
+    #[Route('/coeurs/{id<\d+>}/retirer', name: 'coeur_retirer', methods: ['POST'])]
+    public function retirer(int $id, Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo, EntityManagerInterface $em): Response
+    {
+        if (!$this->isCsrfTokenValid('coeur_retirer_'. $id ,$request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide');
+        }
+
+        $coeur = $coeurRepo->find($id);
+
+        if(!$coeur){
+            throw $this->createNotFoundException('Coeur Inexistant');
+        }
+
+        $profil = $this->profilCourant($request,$repo);
+        
+        if(!$profil){
+            $this->addFlash('echec', ' Choisissez d abord un profil.');
+            return $this->redirectToRoute('demo_connexion'); 
+        }else if($coeur->getEmetteur()->getId() !== $profil->getId()){
+             throw $this->createAccessDeniedException('Vous ne pouvez pas retirer ce coeur.');
+        }else{
+            $em->remove($coeur);
+            $em->flush();
+            $this->addFlash('success', 'Coeur supprimé avec succès.');
+            return $this->redirectToRoute('coeur_mes_coeurs');            
+        }
+    }
+
 }
