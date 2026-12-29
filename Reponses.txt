@@ -1,0 +1,23 @@
+Partie 1 : Le profil courant
+
+5. Pourquoi conserver l'identifiant en session plutôt que l'objet Profil lui-même ? Pourquoi relire le profil en base à chaque requête ?
+- L'identifiant en session est plus léger ce qui permet de fluidifier le site web lors du changement de page.
+- Relire le profil à chaque requête permet de s'assurer que les informations du profil sont les plus récentes.
+
+6. Pourquoi les routes qui modifient la session sont-elles en POST avec un jeton CSRF, alors qu'elles n'écrivent rien en base ?
+-  Le fait d'utiliser POST fait que l'utilisateur doit appuyer sur un bouton  pour l'envoi d'une information et rajouter un jeton CSRF permet de sécuriser le formulaire et empécher des tiers de modifier le formulaire à mauvais escient.
+
+Partie 2 : Envoyer un coeur – une relation entre entités
+
+2. Quel est le type PHP de la propriété $emetteur : un entier ou un objet ?
+- $emetteur est un objet de type ?Profil.
+
+6. Dans phpMyAdmin, observez la table coeur : que sont devenues les propriétés emetteur et destinataire ? Repérez les clés étrangères et l'index unique. Que se passerait-il pour les cœurs d'un profil supprimé définitivement ? 
+- emetteur et destinataire sont devenues des clés etrangères et le nom des deux colonnes à changer pour emetteur_id et destinataire_id. En plus de ce changement, un couple de contrainte a été rajouté sur les ses deux colonnes. Le couple doit être unique dans la table coeur.
+- Dans le cas d'une suppression d'un profil vu qu'on a rajouté la suppression en cascade ("onDelete: 'CASCADE' ") sur ces deux colonnes tous les coeurs qui appartiennent à ce profil seront supprimées en même temps que le profil.
+
+10. Remarquez que findOneBy() reçoit des objets Profil pour les relations : que compare Doctrine en réalité ?
+- Doctrine utilise une requête SQL pour comparer les deux colonnes avec leurs ids qu'il à recuperer grace aux getId()
+
+12. Pourquoi l'envoi ne doit-il jamais passer par un simple lien GET ?
+- un lien GET n'est pas forcément voulu comme un lien sur une image et peut comporter des risques pour l'utilisateur.
