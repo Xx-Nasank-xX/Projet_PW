@@ -1,0 +1,28 @@
+Partie 1
+2. Elle nous mais sur la page de symfony pour nous dire que la page sst en ligne et le lien est localhost:8000/index
+4. C'est la réquete HTTP et sa réponse
+6. Request::createFromGlobals() permet de récuperer les variables en POST,GET,... echo $_GET['nom'] ?? 'Inconnu';
+8. la méthode GET
+
+Partie 2
+2. La route marche avec le nom et n'a plus besoin de Request
+3. la route necessite un nom sinon elle cause une erreur
+5. la route marche il intreprete comme un nom
+7. le requirement securise le nom pour qu'il utilise les lettres
+
+Partie 3
+3. $request->query = GET et $request->resquest = POST
+4. une erreur car on essaie d'accèder par get alors qu'on définit accessible que par POST
+5. Dans la réquete elle ne sont pas visible de url
+6.faille XSS on peut l corriger en utilisant htmlspecialchars
+7. rien si aucun bouton cocher car un seul peut etre cocher
+8. c'est valeur qui est envoyé au serveur
+9. Il n'affiche que le dernier
+11. il ne prends que le dernier element cocher
+13. Non le champs n'apparait pas sur la réponse
+14. Oui il ont le meme affichage que les cases a cocher
+16. On en peut pas envoyer les formulaires avce des champs required vide
+
+TP4
+3. <i>John  et idem pour la balise img fonctionne il mets le meme le résultat
+4. il fait focntionner comme du html

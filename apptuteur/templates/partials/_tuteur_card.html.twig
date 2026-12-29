@@ -1,0 +1,12 @@
+<h1>Informations des Tuteurs</h1>
+<p>{{ tuteur.nom }}</p>
+<p>{{ tuteur.prenom }}</p>
+<p>{{ tuteur.entreprise }}</p>
+<p>
+    {% if tuteur.email %}
+        <a href="mailto:{{ tuteur.email }}">{{ tuteur.email }}</a>
+    {% else %}
+        —
+    {% endif %}
+</p>
+<p>{{ tuteur.telephone|default('—') }}</p>

@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+{{ include('partials/_tuteur_card.html.twig', {tuteur: tuteur}) }}
+    <h1>Etudiants encadrés</h1>
+
+   <ul>
+    {% for etudiant in tuteur.etudiants %}
+        <li>
+            {{ etudiant.prenom }} {{ etudiant.nom }}
+
+            <p>
+                Sujet de stage : <strong>{{ etudiant.sujet }}</strong>
+            </p>
+        </li>
+
+    {% else %}
+        <li>Aucun étudiant pour ce tuteur</li>
+    {% endfor %}
+    </ul>
+    <a href="{{ path('tuteur_index') }}">Retour</a>
+{% endblock %}

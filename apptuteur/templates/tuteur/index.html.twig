@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Tuteurs - App Tuteur{% endblock %}
+
+{% block body %}
+    <h1>Liste des Tuteurs</h1>
+
+    <table class="tuteurs-table">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>
+                    <a href="{{ path('tuteur_index', app.request.query.all|merge({sort: 'nom',dir: (current_sort == 'nom' and current_dir == 'asc') ? 'desc' : 'asc'})) }}">
+                        {{ 'Nom'|upper }}
+                        {% if current_sort == 'nom' %}
+                            {{ current_dir == 'asc' ? '▲' : '▼' }}
+                        {% endif %}
+                    </a>
+                </th>
+                <th>{{ 'Prénom'|upper }}</th>
+                <th>
+                    <a href="{{ path('tuteur_index', app.request.query.all|merge({sort: 'entreprise',dir: (current_sort == 'entreprise' and current_dir == 'asc') ? 'desc' : 'asc'})) }}">
+                        {{ 'Entreprise'|upper }}
+                        {% if current_sort == 'entreprise' %}
+                            {{ current_dir == 'asc' ? '▲' : '▼' }}
+                        {% endif %}
+                    </a>
+                </th>
+                <th>{{ 'Email'|upper }}</th>
+                <th>{{ 'Téléphone'|upper }}</th>
+                <th>
+                    <a href="{{ path('tuteur_index', app.request.query.all|merge({sort: 'nb_etudiants',dir: (current_sort == 'nb_etudiants' and current_dir == 'asc') ? 'desc' : 'asc'})) }}">
+                        {{ 'Nb étudiants'|upper }}
+                        {% if current_sort == 'nb_etudiants' %}
+                            {{ current_dir == 'asc' ? '▲' : '▼' }}
+                        {% endif %}
+                    </a>
+                </th>
+                <th>{{ 'Actions'|upper }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tuteur in tuteurs %}
+                <tr>
+                    <td><strong>{{ loop.index }}</strong></td>
+                    <td>{{ tuteur.nom }}</td>
+                    <td>{{ tuteur.prenom }}</td>
+                    <td>{{ tuteur.entreprise }}</td>
+                    <td>
+                        {% if tuteur.email %}
+                            <a href="mailto:{{ tuteur.email }}">{{ tuteur.email }}</a>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td>{{ tuteur.telephone|default('—') }}</td>
+                    <td>{{ tuteur.etudiants|length }}</td>
+                    <td>
+                        <a href="{{ path('tuteur_show', {id: tuteur.id}) }}">Voir</a>
+                    </td>
+                </tr>
+                
+                {% if loop.last %}
+                    </tbody>
+                    </table>
+                    <p style="margin-top: 1rem; font-weight: bold;">
+                        {{ loop.length }} tuteur(s)
+                    </p>
+                {% endif %}
+            {% else %}
+                <tr>
+                    <td colspan="8" style="text-align: center; font-style: italic; color: #718096;">
+                        Aucun tuteur
+                    </td>
+                </tr>
+            </tbody>
+            </table>
+            <p style="margin-top: 1rem; font-weight: bold;">0 tuteur(s)</p>
+        {% endfor %}
+{% endblock %}
