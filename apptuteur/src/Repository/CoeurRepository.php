@@ -46,11 +46,23 @@ class CoeurRepository extends ServiceEntityRepository
     public function findMatchs(Profil $moi): array
     {
         return $this->createQueryBuilder('c')
-        ->innerJoin(Coeur::class, 'r', 'WITH','r.emetteur = c.destinataire AND r.destinataire = c.emetteur')
-        ->andWhere('c.emetteur = :moi')
-        ->setParameter('moi', $moi)
-        ->orderBy('c.dateEnvoi', 'DESC')
-        ->getQuery()
-        ->getResult();
+            ->innerJoin(Coeur::class, 'r', 'WITH','r.emetteur = c.destinataire AND r.destinataire = c.emetteur')
+            ->andWhere('c.emetteur = :moi')
+            ->setParameter('moi', $moi)
+            ->orderBy('c.dateEnvoi', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function lesPlusAimes(int $limite = 3): array
+    {
+        return $this->createQueryBuilder('c')
+            ->select('d.pseudo AS pseudo, COUNT(c.id) AS nombre')
+            ->join('c.destinataire', 'd')
+            ->groupBy('d.id','d.pseudo')
+            ->orderBy('nombre', 'DESC')
+            ->setMaxResults($limite)
+            ->getQuery()
+            ->getArrayResult();
     }
 }

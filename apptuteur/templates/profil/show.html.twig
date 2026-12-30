@@ -2,25 +2,22 @@
 {% block title %}{{ profil.pseudo }} - {{ parent() }}
 {% endblock %}
 {% block body %}
-    {{ include('profil/_carte.html.twig', {profil: profil}) }}
-    <p>{{ profil.description }}</p>
-    <p>Inscrit le : {{ profil.dateInscription|date('d/m/Y à H:i') }}</p>
-    {% if(app.session.get('profil_id') and app.session.get('profil_id') != profil.id) %}
-        {% if match %}
-            <p> C'est un match ! </p>
-        {% elseif envoye %}
-            <p> Vous lui avez envoyé un cœur </p>
-        {% elseif recu %}
-            <p> Ce profil vous a envoyé un cœur </p>
-            {% if not envoye %}
-                {{ include('profil/_bouton_coeur.html.twig', {profil: profil}) }}
+    <div class="profils">
+        {{ include('profil/_carte.html.twig', {profil: profil}) }}
+        <p>Inscrit le : {{ profil.dateInscription|date('d/m/Y à H:i') }}</p>
+        {% if(app.session.get('profil_id')) %}
+            {% if match %}
+                <p class="badge-match"> C'est un match ! </p>
+            {% elseif envoye %}
+                <p class="badge-envoye"> Vous lui avez envoyé un cœur </p>
+            {% elseif recu %}
+                <p class="badge-recu"> Ce profil vous a envoyé un cœur </p>
             {% endif %}
-        {% else %}
-            {{ include('profil/_bouton_coeur.html.twig', {profil: profil}) }}
         {% endif %}
-    {% endif %}
-    <br>
-    <a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
-    <br>
-    <a href="{{ path('profil_index') }}">Retour à la liste</a>
+        <div class="actions">
+            {{ include('profil/_bouton_coeur.html.twig', {profil: profil}) }}
+            <a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
+            <a href="{{ path('profil_index') }}">Retour à la liste</a>
+        </div>
+    </div>
 {% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+{% block title %}Statistiques{% endblock %}
+{% block body %}
+    <div class="profils">
+        <div class="stats-resume">
+            <div class="stat-card">
+                <span class="stat-valeur">{{ totalActifs }}</span>
+                <span class="stat-label">Profils actifs</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-valeur">{{ totalCoeurs }}</span>
+                <span class="stat-label">Coeurs envoyés</span>
+            </div>
+        </div>
+        <h3> Les villes classées par le nombre de personne</h3>
+        <table>
+            <thead>
+                <tr>
+                <th> Ville </th>
+                <th> Nombre de personnes </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for personne in personneVille %}
+                <tr>
+                    <td>{{ personne.ville }}</td>
+                    <td>{{ personne.nombre }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">Aucune donnée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3> Top 3 des utilisateurs les plus aimés</h3>
+        <table>
+            <thead>
+                <tr>
+                <th> Pseudo </th>
+                <th> Nombre de coeurs </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for idole in personneAimes %}
+                <tr>
+                    <td>{{ idole.pseudo }}</td>
+                    <td>{{ idole.nombre }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">Aucune donnée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+

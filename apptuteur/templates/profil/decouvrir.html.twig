@@ -2,29 +2,35 @@
 {% block title %}Decouvrir – {{ parent() }}
 {% endblock %}
 {% block body %}
-<form method="get" action="{{ path('profil_decouvrir') }}">
-    <div>
-        <label for="ville">Ville de la personne :</label>
-        <input type="text" id="ville" name="ville" value="{{ ville }}">
-    </div>
-    <div>
-        <label for="ageMin">Age minimum de la personne :</label>
-        <input type="number" id="ageMin" min="18" max="99" name="ageMin" value="{{ageMin }}">
-    </div>
-    <div>
-        <label for="ageMax">Age maximum de la personne :</label>
-        <input type="number" id="ageMax" min="18" max="99" name="ageMax" value="{{ageMax }}">
-    </div>
-    <button type="submit">Filtrer</button>
-    <a href="{{ path('profil_decouvrir') }}">Réinitialiser</a>
-</form>
-{% for p in profils %}
-    {{ include('profil/_carte.html.twig', {profil: p}) }}
-    <a href="{{ path('profil_show',{id: p.id}) }}">Voir</a>
-    {{ include('profil/_bouton_coeur.html.twig', {profil: p}) }}
-    <br>
-{% else %}
-    <p>Aucun profil à découvrir</p>
-{% endfor %}
-<br>
+    <section class="formulaire">
+        <form method="get" action="{{ path('profil_decouvrir') }}">
+            <div>
+                <label for="ville">Ville de la personne :</label>
+                <input type="text" id="ville" name="ville" value="{{ ville }}">
+            </div>
+            <div>
+                <label for="ageMin">Age minimum de la personne :</label>
+                <input type="number" id="ageMin" min="18" max="99" name="ageMin" value="{{ageMin }}">
+            </div>
+            <div>
+                <label for="ageMax">Age maximum de la personne :</label>
+                <input type="number" id="ageMax" min="18" max="99" name="ageMax" value="{{ageMax }}">
+            </div>
+            <button type="submit">Filtrer</button>
+            <a href="{{ path('profil_decouvrir') }}">Réinitialiser</a>
+        </form>
+    </section>
+    <section class="profils">
+        {% for p in profils %}
+            {{ include('profil/_carte.html.twig', {profil: p}) }}
+            <div class="actions">
+                <a href="{{ path('profil_show',{id: p.id}) }}">Voir</a>
+                {{ include('profil/_bouton_coeur.html.twig', {profil: p}) }}
+            </div>
+            <br>
+        {% else %}
+            <p>Aucun profil à découvrir</p>
+        {% endfor %}
+        <br>
+    </section>
 {% endblock %}

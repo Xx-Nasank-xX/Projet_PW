@@ -1,11 +1,11 @@
 Partie 1 : Le profil courant
 
 5. Pourquoi conserver l'identifiant en session plutôt que l'objet Profil lui-même ? Pourquoi relire le profil en base à chaque requête ?
-- L'identifiant en session est plus léger ce qui permet de fluidifier le site web lors du changement de page.
+- L'identifiant en session est plus léger, ce qui permet de fluidifier le site web lors du changement de page.
 - Relire le profil à chaque requête permet de s'assurer que les informations du profil sont les plus récentes.
 
 6. Pourquoi les routes qui modifient la session sont-elles en POST avec un jeton CSRF, alors qu'elles n'écrivent rien en base ?
--  Le fait d'utiliser POST fait que l'utilisateur doit appuyer sur un bouton  pour l'envoi d'une information et rajouter un jeton CSRF permet de sécuriser le formulaire et empécher des tiers de modifier le formulaire à mauvais escient.
+- Le fait d'utiliser POST fait que l'utilisateur doit appuyer sur un bouton pour l'envoi d'une information, et rajouter un jeton CSRF permet de sécuriser le formulaire et d'empêcher des tiers de modifier le formulaire à mauvais escient.
 
 Partie 2 : Envoyer un coeur – une relation entre entités
 
@@ -13,36 +13,39 @@ Partie 2 : Envoyer un coeur – une relation entre entités
 - $emetteur est un objet de type ?Profil.
 
 6. Dans phpMyAdmin, observez la table coeur : que sont devenues les propriétés emetteur et destinataire ? Repérez les clés étrangères et l'index unique. Que se passerait-il pour les cœurs d'un profil supprimé définitivement ? 
-- emetteur et destinataire sont devenues des clés etrangères et le nom des deux colonnes à changer pour emetteur_id et destinataire_id. En plus de ce changement, un couple de contrainte a été rajouté sur les ses deux colonnes. Le couple doit être unique dans la table coeur.
-- Dans le cas d'une suppression d'un profil vu qu'on a rajouté la suppression en cascade ("onDelete: 'CASCADE' ") sur ces deux colonnes tous les coeurs qui appartiennent à ce profil seront supprimées en même temps que le profil.
+- emetteur et destinataire sont devenues des clés étrangères et le nom des deux colonnes a changé pour emetteur_id et destinataire_id. En plus de ce changement, une contrainte de couple a été rajoutée sur ces deux colonnes. Le couple doit être unique dans la table coeur.
+- Dans le cas de la suppression d'un profil, vu qu'on a rajouté la suppression en cascade (onDelete: 'CASCADE') sur ces deux colonnes, tous les cœurs qui appartiennent à ce profil seront supprimés en même temps que le profil.
 
 10. Remarquez que findOneBy() reçoit des objets Profil pour les relations : que compare Doctrine en réalité ?
-- Doctrine utilise une requête SQL pour comparer les deux colonnes avec leurs ids qu'il à recuperer grace aux getId()
+- Doctrine utilise une requête SQL pour comparer les deux colonnes avec leurs ID qu'il a récupérés grâce aux getId().
 
 12. Pourquoi l'envoi ne doit-il jamais passer par un simple lien GET ?
-- un lien GET n'est pas forcément voulu comme un lien sur une image et peut comporter des risques pour l'utilisateur.
+- Un lien GET n'est pas forcément voulu, comme un lien sur une image, et peut comporter des risques pour l'utilisateur.
 
 Partie 3 : Mes cœurs et mes matchs
 
 3. Que représentent c et r ? Pourquoi la condition de jointure inverse-t-elle émetteur et destinataire ?
-- c représente le coeur envoyé par l'utilisateur et r est un des autres coeur présent dans la table Coeur qui correspond à l'inverse de c.
-- On inverse c et r pour émetteur et destinataire pour verifier si c'est un match entre les deux utilisateurs.
+- c représente le cœur envoyé par l'utilisateur et r est un des autres cœurs présents dans la table Coeur qui correspond à l'inverse de c.
+- On inverse c et r pour émetteur et destinataire afin de vérifier si c'est un match entre les deux utilisateurs.
 
 4. Dans coeur.destinataire.pseudo, Twig appelle getDestinataire() puis getPseudo(). Le profil destinataire est chargé par Doctrine au moment où on en a besoin. Dans la barre de débogage Symfony, combien de requêtes la page exécute-t-elle ?
-- il exécute 6 requêtes en 3.01ms lors du chargement de la page coeur_mes_coeurs.
+- Elle exécute 6 requêtes en 3,01 ms lors du chargement de la page coeur_mes_coeurs.
 
 8. Le bouton n'apparaît que sur ses propres cœurs : pourquoi faut-il quand même vérifier l'émetteur côté serveur 
-- Il faut vérifier l'émetteur pour empécher l'utilisateur d'enlever le coeur envoyé par quelqu'un d'autre en verifiant si l'émetteur correspond à l'id de la session car on peut toujours soumettre le formulaire avec des valeurs modifiés.
+- Il faut vérifier l'émetteur pour empêcher l'utilisateur d'enlever le cœur envoyé par quelqu'un d'autre en vérifiant si l'émetteur correspond à l'ID de la session, car on peut toujours soumettre le formulaire avec des valeurs modifiées.
 
 Partie 4 : Découvrir des profils
 
 4. Cette liste n'est jamais vide. Pourquoi est-ce utile pour une condition NOT IN ?
-- C'est utile car la condition NOT IN demande au minimum une valeur sinon elle fait une erreur de syntaxe SQL. Mais cette erreur n'arrivera jamais car on met lors de la creation du tableau directement l'id de l'utilisateur.
+- C'est utile car la condition NOT IN demande au minimum une valeur, sinon elle fait une erreur de syntaxe SQL. Mais cette erreur n'arrivera jamais car on met directement l'ID de l'utilisateur lors de la création du tableau.
 
 5. Pourquoi ne peut-on pas écrire p.age dans la requête alors que profil.age fonctionne dans Twig ?
-- On ne peut pas écrire p.age car il n'existe pas de colonne age dans la table Profil seulement une colonne dateNaissance.
+- On ne peut pas écrire p.age car il n'existe pas de colonne age dans la table Profil, seulement une colonne dateNaissance.
 
 7. Envoyez un cœur depuis Découvrir : le profil disparaît-il de la page ensuite ?
-- Le profil disparaît lorsqu'on revient sur la page Découvrir car avant nous sommes redirigé vers la page profil de l'utilisateur a qui on a donner un coeur.
+- Le profil disparaît lorsqu'on revient sur la page Découvrir, car avant nous sommes redirigés vers la page profil de l'utilisateur à qui on a donné un cœur.
 
-// Faire Partie 5 puis corriger l'orthographe
+Partie 5 : Finitions Twig et statistiques
+
+8. Affichez ces résultats dans deux tableaux. Ici, Twig reçoit des tableaux et non des objets : pourquoi peut-on pourtant écrire ligne.ville ?
+- On peut écrire ligne.ville car on fait d'abord une boucle sur toutes les villes, ce qui permet de récupérer les infos par unité pour enfin choisir celle qu'on veut afficher.

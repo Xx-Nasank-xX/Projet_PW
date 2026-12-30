@@ -1,13 +1,17 @@
 {% extends 'base.html.twig' %}
 {% block title %}Connexions{% endblock %}
 {% block body %}
-{% for p in profils %}
-    {{ include('profil/_carte.html.twig', {profil: p}) }}
-    <form method="post" action="{{ path('demo_choisir',{id: p.id}) }}">
-        <input type="hidden" name="_token" value="{{ csrf_token('demo_choisir') }}"> 
-        <button type="submit">Choisir</button>
-    </form>
-{% else %}
-    <p>Aucun profil</p>
-{% endfor %}
+<div class="profils">
+    {% for p in profils %}
+        {{ include('profil/_carte.html.twig', {profil: p}) }}
+        <div class="actions">
+            <form method="post" action="{{ path('demo_choisir',{id: p.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('demo_choisir') }}"> 
+                <button type="submit">Choisir</button>
+            </form>
+        </div>
+    {% else %}
+        <p>Aucun profil</p>
+    {% endfor %}
+</div>
 {% endblock %}

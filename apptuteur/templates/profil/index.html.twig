@@ -2,29 +2,29 @@
 {% block title %}Profils – {{ parent() }}
 {% endblock %}
 {% block body %}
-<form method="get" action="{{ path('profil_index') }}">
-    <div>
-        <label for="ville">Ville de la personne :</label>
-        <input type="text" id="ville" name="ville" value="{{ ville }}">
-    </div>
-
-    <div>
-        <label for="pseudo">Pseudo de la personne :</label>
-        <input type="text" id="pseudo" name="pseudo" value="{{pseudo }}">
-    </div>
-
-    <button type="submit">Filtrer</button>
-    <a href="{{ path('profil_index') }}">Réinitialiser</a>
-</form>
-
-
-{% for p in profils %}
-    {{ include('profil/_carte.html.twig', {profil: p}) }}
-    <a href="{{ path('profil_show',{id: p.id}) }}">Voir</a>
-    </br>
-{% else %}
-    <p>Aucun profil</p>
-{% endfor %}
-</br>
-<a href="{{ path('profil_nouveau') }}">Nouveau profil</a>
+    <section class="formulaire">
+        <form method="get" action="{{ path('profil_index') }}">
+            <div>
+                <label for="ville">Ville de la personne :</label>
+                <input type="text" id="ville" name="ville" value="{{ ville }}">
+            </div>
+            <div>
+                <label for="pseudo">Pseudo de la personne :</label>
+                <input type="text" id="pseudo" name="pseudo" value="{{pseudo }}">
+            </div>
+            <button type="submit">Filtrer</button>
+            <a href="{{ path('profil_index') }}">Réinitialiser</a>
+        </form>
+    </section>
+    <section class="profils">
+        {% for p in profils %}
+            {{ include('profil/_carte.html.twig', {profil: p}) }}
+            <a href="{{ path('profil_show',{id: p.id}) }}">Voir</a>
+            </br>
+        {% else %}
+            <p>Aucun profil</p>
+        {% endfor %}
+        <br>
+        <a href="{{ path('profil_nouveau') }}">Nouveau profil</a>
+    </section>
 {% endblock %}

@@ -1,3 +1,10 @@
-<h3>Pseudo : {{ profil.pseudo }}</h3>
-<p>Age : {{ profil.age }}</p>
-<p>Ville : {{ profil.ville }}</p>
+<section class="carte">
+    <h3>Pseudo : {{ profil.pseudo }}</h3>
+    <p>Age : {{ profil.age }}</p>
+    <p>Ville : {{ profil.ville }}</p>
+    {% if profil.description|length > 80 %}
+        <p>Description : {{ profil.description | slice(0,80) }} ...</p>
+    {% else %}
+        <p>Description : {{ profil.description }}</p>
+    {% endif %}
+</section>
