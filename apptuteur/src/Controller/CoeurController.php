@@ -30,6 +30,19 @@ final class CoeurController extends AbstractController
         return ($profil && $profil->isActif()) ? $profil : null;
     }
 
+    /**
+     * Envoie un cœur au profil choisi par l'utilisateur.
+     *
+     * Vérifie d'abord la validité du jeton CSRF soumis via le formulaire POST,
+     * récupère les informations du profil choisi et vérifie son existence ainsi que
+     * son statut actif. Vérifie ensuite le profil courant de l'utilisateur (sinon
+     * redirige vers la page de connexion).
+     *
+     * Plusieurs cas sont traités :
+     * - Si l'utilisateur s'envoie un cœur à lui-même : affiche un message d'erreur et redirige vers sa fiche profil.
+     * - Si l'utilisateur a déjà envoyé un cœur à ce profil : affiche un message d'erreur et redirige vers la fiche du profil.
+     * - Sinon : crée un nouveau cœur, l'enregistre en base de données, affiche un message de succès ou d'annonce de match selon la réciprocité, puis redirige vers la fiche du profil.
+     */
     #[Route('/profils/{id<\d+>}/coeur', name: 'coeur_envoyer', methods: ['POST'])]
     public function envoyer(int $id, Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo, EntityManagerInterface $em): Response
     {
@@ -74,6 +87,17 @@ final class CoeurController extends AbstractController
         }
     }
 
+    /**
+     * Gère la récupération et l'affichage des informations sur les cœurs de l'utilisateur.
+     *
+     * Vérifie d'abord le profil courant de l'utilisateur (sinon redirige vers la page
+     * de connexion). Récupère ensuite :
+     * - les cœurs envoyés par l'utilisateur (triés du plus récent au plus ancien) ;
+     * - les cœurs reçus par l'utilisateur (triés du plus récent au plus ancien) ;
+     * - les matchs réciproques grâce à la méthode findMatchs() du CoeurRepository.
+     *
+     * Transmet enfin ces listes à la vue coeur/mes_coeurs.html.twig pour l'affichage.
+     */
     #[Route('/mes-coeurs', name: 'coeur_mes_coeurs', methods: ['GET'])]
     public function mesCoeurs(Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
     {
@@ -95,6 +119,18 @@ final class CoeurController extends AbstractController
         ]);
     }
 
+    /**
+     * Gère la suppression du cœur choisi par l'utilisateur.
+     *
+     * Vérifie d'abord la validité du jeton CSRF soumis via le formulaire POST,
+     * puis recherche le cœur en base de données et vérifie son existence (sinon lève
+     * une erreur 404). Vérifie ensuite le profil courant de l'utilisateur (sinon
+     * redirige vers la page de connexion) et s'assure que le cœur a bien été émis
+     * par ce profil (sinon lève une erreur 403).
+     *
+     * Supprime enfin le cœur en base de données, affiche un message flash de succès
+     * et redirige vers la page des cœurs (coeur_mes_coeurs).
+     */
     #[Route('/coeurs/{id<\d+>}/retirer', name: 'coeur_retirer', methods: ['POST'])]
     public function retirer(int $id, Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo, EntityManagerInterface $em): Response
     {
@@ -109,7 +145,7 @@ final class CoeurController extends AbstractController
         }
 
         $profil = $this->profilCourant($request,$repo);
-        
+
         if(!$profil){
             $this->addFlash('echec', ' Choisissez d abord un profil.');
             return $this->redirectToRoute('demo_connexion'); 

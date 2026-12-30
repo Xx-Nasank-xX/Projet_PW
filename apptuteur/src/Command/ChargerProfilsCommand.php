@@ -24,7 +24,8 @@ class ChargerProfilsCommand extends Command
     }
 
     protected function execute(InputInterface $input,OutputInterface $output): int
-    {
+    {   
+        // Ajout de 11 comptes dans la base de données
         $donnees = [
             ["Lune29", "1998-05-12", "Brest", "Cinéma et randonnée."],
             ["Pixel35", "1995-11-03", "Rennes", "Jeux et cuisine."],

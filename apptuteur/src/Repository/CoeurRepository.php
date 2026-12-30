@@ -54,6 +54,16 @@ class CoeurRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /* Gère la récupération des profils les plus aimés.
+     *
+     * Exécute une requête via le QueryBuilder Doctrine qui récupère le pseudo et le
+     * nombre de cœurs reçus (COUNT(c.id)) depuis la table Coeur, avec une jointure
+     * interne (INNER JOIN) reliant chaque destinataire à son profil. Les résultats
+     * sont regroupés par identifiant et pseudo, triés par nombre de cœurs reçus
+     * dans l'ordre décroissant, puis limités au nombre demandé (3 par défaut).
+     *
+     * Retourne les résultats sous forme de tableau associatif.
+     */
     public function lesPlusAimes(int $limite = 3): array
     {
         return $this->createQueryBuilder('c')

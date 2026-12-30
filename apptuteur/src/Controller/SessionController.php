@@ -18,6 +18,12 @@ final class SessionController extends AbstractController
         ]);
     }
 
+    /**
+     * Envoie les profils actifs par ordre alphabétique.
+     *
+     * Récupère les profils actifs afin de les transmettre à la vue demo/connexion
+     * et laisser le choix à l'utilisateur.
+     */
     #[Route('/demo/connexion', name: 'demo_connexion', methods: ['GET'])]
     public function connexion(ProfilRepository $repo): Response
     {
@@ -49,6 +55,14 @@ final class SessionController extends AbstractController
         return $this->redirectToRoute('profil_index');
     }
 
+    /**
+     * Déconnecte le profil courant en supprimant ses informations de la session.
+     *
+     * Vérifie d'abord la validité du jeton CSRF soumis via le formulaire POST,
+     * nettoie les clés 'profil_id' et 'profil_pseudo' de la session, affiche un
+     * message flash de confirmation puis redirige vers la liste des profils.
+     *
+    **/
     #[Route('/demo/deconnexion', name: 'demo_deconnexion', methods: ['POST'])]
     public function deconnexion(Request $request): Response
     {

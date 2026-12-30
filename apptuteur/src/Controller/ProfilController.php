@@ -26,7 +26,17 @@ final class ProfilController extends AbstractController
             'pseudo' => $pseudo,
         ]);
     }
-
+    
+    /**
+     * Gère la récupération et l'affichage des informations du profil consulté (cœur reçu, cœur envoyé, match).
+     *
+     * Récupère les informations du profil ciblé et vérifie son existence ainsi que
+     * son statut actif (sinon lève une erreur 404). Récupère ensuite le profil courant
+     * de l'utilisateur connecté : s'il existe et est différent du profil visité,
+     * vérifie si un cœur a été envoyé ou reçu et détermine s'il y a un match.
+     *
+     * Affiche enfin la vue profil/show.html.twig avec les informations du profil visité et l'état de leurs interactions.
+     */
     #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
     public function show(int $id, ProfilRepository $repo, Request $request, CoeurRepository $coeurRepo ): Response
     {   
@@ -197,6 +207,19 @@ final class ProfilController extends AbstractController
         return ($profil && $profil->isActif()) ? $profil : null;
     }
 
+
+    /**
+     * Gère l'affichage des profils auxquels l'utilisateur n'a pas encore mis de cœur et qui correspondent aux critères de tri.
+     *
+     * Vérifie d'abord le profil courant de l'utilisateur (sinon redirige vers la page de connexion).
+     * Récupère ensuite les informations du formulaire GET et les nettoie sous forme de chaînes de caractères :
+     * - vérifie si les deux critères ageMin et ageMax sont bien des entiers positifs et stocke leurs valeurs (sinon stocke null) ;
+     * - vérifie, lorsque les deux critères sont renseignés, que ageMin est bien inférieur ou égal à ageMax (sinon ajoute un message flash d'erreur et passe $erreurs à true) ;
+     * - construit un tableau d'exclusion contenant l'identifiant de l'utilisateur courant ainsi que ceux des profils ayant déjà reçu un cœur de sa part ;
+     * - appelle decouvrir() du ProfilRepository si aucune erreur n'est détectée pour récupérer les profils correspondants (sinon laisse une liste vide).
+     *
+     * Affiche enfin la vue profil/decouvrir.html.twig avec les profils correspondants et les critères saisis.
+     */
     #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
     public function decouvrir(ProfilRepository $repo, Request $request, CoeurRepository $coeurRepo ): Response
     {   
