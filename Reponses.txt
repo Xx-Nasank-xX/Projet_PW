@@ -33,3 +33,16 @@ Partie 3 : Mes cœurs et mes matchs
 
 8. Le bouton n'apparaît que sur ses propres cœurs : pourquoi faut-il quand même vérifier l'émetteur côté serveur 
 - Il faut vérifier l'émetteur pour empécher l'utilisateur d'enlever le coeur envoyé par quelqu'un d'autre en verifiant si l'émetteur correspond à l'id de la session car on peut toujours soumettre le formulaire avec des valeurs modifiés.
+
+Partie 4 : Découvrir des profils
+
+4. Cette liste n'est jamais vide. Pourquoi est-ce utile pour une condition NOT IN ?
+- C'est utile car la condition NOT IN demande au minimum une valeur sinon elle fait une erreur de syntaxe SQL. Mais cette erreur n'arrivera jamais car on met lors de la creation du tableau directement l'id de l'utilisateur.
+
+5. Pourquoi ne peut-on pas écrire p.age dans la requête alors que profil.age fonctionne dans Twig ?
+- On ne peut pas écrire p.age car il n'existe pas de colonne age dans la table Profil seulement une colonne dateNaissance.
+
+7. Envoyez un cœur depuis Découvrir : le profil disparaît-il de la page ensuite ?
+- Le profil disparaît lorsqu'on revient sur la page Découvrir car avant nous sommes redirigé vers la page profil de l'utilisateur a qui on a donner un coeur.
+
+// Faire Partie 5 puis corriger l'orthographe
